@@ -1,21 +1,21 @@
 import { motion } from "framer-motion";
-import { Award, Gauge, Component } from "lucide-react";
+import { Award, Code2, Database } from "lucide-react";
 
 const items = [
   {
-    icon: Gauge,
-    title: "Performance Lift: 70 → 90+",
-    body: "Boosted Lighthouse scores across production apps via lazy loading, code-splitting and image optimization.",
+    icon: Code2,
+    title: "Production Web Applications",
+    body: "Successfully developed and delivered School ERP SaaS, E-Commerce Platforms, Corporate Websites and Service Booking applications using the MERN stack.",
   },
   {
-    icon: Component,
-    title: "Reusable UI Library",
-    body: "Built a typed component system reused across 4+ products — cutting feature dev time by ~40%.",
+    icon: Database,
+    title: "Full Stack Development",
+    body: "Built scalable REST APIs, JWT Authentication, Role-Based Access Control, MongoDB/MySQL integration and responsive admin dashboards.",
   },
   {
     icon: Award,
-    title: "Team MVP",
-    body: "Recognized for shipping critical features ahead of schedule with high code-review quality.",
+    title: "Modern Tech Stack",
+    body: "Hands-on experience with React.js, Next.js, TypeScript, Node.js, Express.js, MongoDB, MySQL, Redux Toolkit, Tailwind CSS, AWS S3 and Git.",
   },
 ];
 
@@ -33,9 +33,13 @@ const Achievements = () => {
           <p className="font-mono text-xs uppercase tracking-widest text-primary mb-3">
             05 — Achievements
           </p>
-          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight">
-            Outcomes that <span className="text-gradient">moved the needle</span>
-          </h2>
+         <h2 className="text-4xl sm:text-5xl font-bold tracking-tight">
+  Professional <span className="text-gradient">Highlights</span>
+</h2>
+<p className="mt-5 text-lg text-muted-foreground">
+  Highlights from the real-world projects and technologies I have worked with as a
+  Frontend, Backend and Full Stack MERN Developer.
+</p>
         </motion.div>
 
         <div className="grid md:grid-cols-3 gap-4">

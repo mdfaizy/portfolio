@@ -2,15 +2,36 @@ import { motion } from "framer-motion";
 import { Code2, Rocket, Layers } from "lucide-react";
 
 const stats = [
-  { value: "1.5+", label: "Years Experience" },
-  { value: "20+", label: "Projects Shipped" },
-  { value: "70→90+", label: "Performance Lift" },
+  {
+    value: "1.8+",
+    label: "Years Experience",
+  },
+  {
+    value: "10+",
+    label: "Projects Completed",
+  },
+  {
+    value: "15+",
+    label: "Technologies",
+  },
 ];
 
 const pillars = [
-  { icon: Code2, title: "Clean Architecture", body: "Modular, testable codebases that scale with your team." },
-  { icon: Rocket, title: "Performance First", body: "Lighthouse-grade speed via smart bundling & caching." },
-  { icon: Layers, title: "End-to-End", body: "From REST APIs to polished UI — I own the whole stack." },
+  {
+    icon: Code2,
+    title: "Frontend Development",
+    body: "Building responsive, modern and interactive web applications using React.js, Next.js, TypeScript, Tailwind CSS and Redux Toolkit.",
+  },
+  {
+    icon: Layers,
+    title: "Backend Development",
+    body: "Developing scalable REST APIs, authentication systems and business logic using Node.js, Express.js, MongoDB and MySQL.",
+  },
+  {
+    icon: Rocket,
+    title: "Deployment & Optimization",
+    body: "Deploying production-ready applications with Git, AWS S3, VPS, Vercel and optimizing performance for better user experience.",
+  },
 ];
 
 const About = () => {
@@ -28,14 +49,30 @@ const About = () => {
             01 — About
           </p>
           <h2 className="text-4xl sm:text-5xl font-bold tracking-tight mb-6">
-            Building products with <span className="text-gradient">craft & care</span>
-          </h2>
+  About <span className="text-gradient">Me</span>
+</h2>
           <p className="text-lg text-muted-foreground leading-relaxed">
-            I'm a Full Stack MERN developer with 1.5+ years of experience building
-            production web apps. I specialize in React.js, Next.js, TypeScript and
-            Redux Toolkit on the frontend, with a deep focus on performance,
-            scalability and maintainable architecture.
-          </p>
+  I am a <span className="font-semibold text-foreground">Frontend, Backend and Full Stack MERN Developer</span>
+  with <span className="font-semibold text-primary">1.8+ years</span> of professional experience building
+  scalable, responsive and production-ready web applications.
+
+  <br /><br />
+
+  My expertise includes <strong>React.js, Next.js, TypeScript, JavaScript,
+  Node.js, Express.js, MongoDB, MySQL, Redux Toolkit, Tailwind CSS,
+  REST APIs, JWT Authentication and AWS S3</strong>.
+
+  <br /><br />
+
+  I have worked on <strong>School ERP SaaS, E-Commerce Platforms,
+  Corporate Websites, Doctor Service Platforms and Admin Dashboards</strong>,
+  delivering secure, high-performance and user-friendly applications.
+
+  <br /><br />
+
+  I am passionate about writing clean, maintainable code and continuously
+  learning modern technologies to build real-world business solutions.
+</p>
         </motion.div>
 
         <div className="grid sm:grid-cols-3 gap-4 mb-12">

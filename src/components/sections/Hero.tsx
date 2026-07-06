@@ -48,7 +48,7 @@ const Hero = () => {
             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs font-medium mb-8"
           >
             <Sparkles className="h-3.5 w-3.5 text-primary" />
-            <span className="text-muted-foreground">Available for opportunities</span>
+            <span className="text-muted-foreground">Open to Frontend • Backend • Full Stack Opportunities</span>
           </motion.div>
 
           <motion.h1
@@ -58,7 +58,7 @@ const Hero = () => {
             }}
             className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05] mb-6"
           >
-            MD Gul Moajjam
+            Md Gul Moajjam  
             <br />
             <span className="text-gradient">Faizy</span>
           </motion.h1>
@@ -70,7 +70,7 @@ const Hero = () => {
             }}
             className="text-base sm:text-lg md:text-xl text-muted-foreground font-medium mb-3"
           >
-           Frontend Developer | Full Stack (MERN) Developer
+           Frontend Developer • Backend Developer • Full Stack MERN Developer
           </motion.p>
 
           <motion.p
@@ -80,10 +80,17 @@ const Hero = () => {
             }}
             className="text-sm sm:text-base text-muted-foreground/80 max-w-2xl mx-auto mb-10"
           >
-          I craft modern, responsive, and scalable web applications using React.js,
-Next.js, TypeScript, Node.js, Express.js, and MongoDB. Passionate about
-building clean user experiences and high-performance full-stack solutions.
+          I build modern, responsive, and scalable web applications using React.js, Next.js, TypeScript, Node.js, Express.js, MongoDB, and MySQL. Passionate about creating intuitive user experiences, robust backend systems, and production-ready full-stack applications.
           </motion.p>
+          <motion.div className="flex flex-wrap justify-center gap-4 mb-3 text-sm text-muted-foreground">
+
+<span>✔ 1.8+ Years Experience</span>
+
+<span>✔ 10+ Projects</span>
+
+<span>✔ Available Immediately</span>
+
+</motion.div>
 
           <motion.div
             variants={{
@@ -98,10 +105,11 @@ building clean user experiences and high-performance full-stack solutions.
               </a>
             </Button>
             <Button asChild size="lg" variant="outline" className="glass">
-              <a href="/resume.pdf" download>
+              <a href="https://drive.google.com/file/d/18sUDLVHt9MB_HX6pu4tyeQ_h-xZUzUGK/view?usp=sharing" target="_blank" rel="noreferrer">
                 <Download className="mr-1 h-4 w-4" /> Download Resume
               </a>
             </Button>
+            
           </motion.div>
 
           <motion.div

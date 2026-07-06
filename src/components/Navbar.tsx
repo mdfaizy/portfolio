@@ -3,7 +3,6 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Menu, Moon, Sun, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useTheme } from "./ThemeProvider";
-
 const links = [
   { href: "#home", label: "Home" },
   { href: "#about", label: "About" },
@@ -53,7 +52,17 @@ const Navbar = () => {
           ))}
         </ul>
 
+
         <div className="flex items-center gap-2">
+          <Button
+  asChild
+  size="sm"
+  className="hidden md:flex bg-gradient-primary text-white hover:scale-105 transition-all"
+>
+              <a href="https://drive.google.com/file/d/18sUDLVHt9MB_HX6pu4tyeQ_h-xZUzUGK/view?usp=sharing" target="_blank" rel="noreferrer">
+                 Download Resume
+              </a>
+            </Button>
           <Button
             variant="ghost"
             size="icon"

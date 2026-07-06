@@ -3,22 +3,27 @@ import { Briefcase } from "lucide-react";
 
 const items = [
   {
-    role: "Software Engineer",
+    role: "Full Stack MERN Developer",
     company: "Magarita Tech",
-    period: "2024 — Present",
+    period: "Nov 2024 – Present",
     points: [
-      "Built scalable React + Next.js apps with Redux Toolkit and TypeScript.",
-      "Improved Lighthouse performance scores from 70 to 90+ via code-splitting and image optimization.",
-      "Designed reusable component libraries adopted across multiple products.",
+      "Developed and maintained production-ready E-Commerce platforms using React.js, Next.js, TypeScript, Node.js, Express.js, MongoDB and MySQL.",
+      "Built a comprehensive School ERP SaaS platform with modules for student management, admissions, attendance, fees, examinations and role-based access control.",
+      "Developed responsive Corporate Websites and Service Booking Platforms with modern UI/UX and SEO optimization.",
+      "Integrated REST APIs, JWT Authentication, AWS S3 image uploads, payment workflows and secure backend services.",
+      "Implemented product management, shopping cart, wishlist, order management, user authentication and admin dashboards for E-Commerce applications.",
+      "Optimized application performance, reusable components and API response time while collaborating with cross-functional teams using Git.",
     ],
   },
   {
-    role: "Software Engineer Intern",
+    role: "Full Stack Developer Intern",
     company: "SS Infotech",
-    period: "2023 — 2024",
+    period: "Mar 2024 – Sep 2024",
     points: [
-      "Developed REST APIs with Node.js & Express, integrated with MongoDB.",
-      "Shipped responsive UIs and collaborated on full-stack feature delivery.",
+      "Developed responsive web applications using React.js, Next.js, TypeScript and Tailwind CSS.",
+      "Integrated REST APIs and worked with MongoDB and MySQL databases.",
+      "Created reusable UI components and optimized responsive layouts across desktop and mobile devices.",
+      "Collaborated with senior developers to deliver production-ready business applications.",
     ],
   },
 ];
@@ -37,9 +42,13 @@ const Experience = () => {
           <p className="font-mono text-xs uppercase tracking-widest text-primary mb-3">
             03 — Experience
           </p>
-          <h2 className="text-4xl sm:text-5xl font-bold tracking-tight mb-6">
-            A track record of <span className="text-gradient">delivering</span>
-          </h2>
+         <h2 className="text-4xl sm:text-5xl font-bold tracking-tight mb-6">
+  Professional <span className="text-gradient">Experience</span>
+</h2>
+<p className="text-lg text-muted-foreground">
+  1.8+ years of professional experience developing modern frontend,
+  backend and full stack applications for real-world business solutions.
+</p>
         </motion.div>
 
         <div className="relative max-w-3xl">
@@ -59,7 +68,7 @@ const Experience = () => {
                 <div className="absolute left-0 top-0 h-10 w-10 rounded-full bg-gradient-primary grid place-items-center shadow-elegant ring-4 ring-background">
                   <Briefcase className="h-4 w-4 text-primary-foreground" />
                 </div>
-                <div className="rounded-2xl p-6 bg-card border border-border/50 shadow-card">
+                <div className="rounded-2xl p-6 bg-card border border-border/50 shadow-card hover:-translate-y-2 hover:border-primary hover:shadow-2xl transition-all duration-300">
                   <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
                     <h3 className="text-lg font-semibold">
                       {it.role}
@@ -70,7 +79,7 @@ const Experience = () => {
                   <ul className="space-y-1.5 text-sm text-muted-foreground">
                     {it.points.map((p) => (
                       <li key={p} className="flex gap-2">
-                        <span className="text-primary mt-1">▹</span>
+                        <span className="text-primary mt-1">✔</span>
                         <span>{p}</span>
                       </li>
                     ))}
