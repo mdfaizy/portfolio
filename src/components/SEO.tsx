@@ -180,7 +180,7 @@ const SITE_URL = "https://portfolio-five-beta-bzxmzx2hfl.vercel.app";
 
 const SEO = ({
   title = "MD Gul Moajjam Faizy | Frontend & Full Stack MERN Developer",
-  description = "Frontend & Full Stack MERN Developer with 1.8+ years of experience building scalable web applications using React.js, Next.js, TypeScript, Node.js, Express.js, MongoDB and MySQL.",
+  description = "Frontend & Full Stack MERN Developer with 2+ years of experience building scalable web applications using React.js, Next.js, TypeScript, Node.js, Express.js, MongoDB and MySQL.",
   canonical = SITE_URL,
   image = `${SITE_URL}/portfolio-preview.png`,
 }: SEOProps) => {

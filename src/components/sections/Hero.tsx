@@ -1,332 +1,272 @@
-// import { motion } from "framer-motion";
-// import { ArrowRight, Download, Github, Linkedin, Mail, Sparkles } from "lucide-react";
-// import { Button } from "@/components/ui/button";
-// import heroBg from "@/assets/hero-bg.jpg";
-
-// const Hero = () => {
-//   return (
-//     <section
-//       id="home"
-//       className="relative min-h-screen flex items-center overflow-hidden pt-24 pb-16"
-//     >
-//       {/* Background layers */}
-//       <div className="absolute inset-0 -z-10">
-//         <img
-//           src={heroBg}
-//           alt=""
-//           aria-hidden="true"
-//           width={1920}
-//           height={1280}
-//           className="absolute inset-0 w-full h-full object-cover opacity-20 dark:opacity-30"
-//         />
-//         <div className="absolute inset-0 bg-gradient-hero" />
-//         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,hsl(var(--primary)/0.15),transparent_60%)]" />
-//       </div>
-
-//       {/* Floating orbs */}
-//       <div className="absolute top-1/4 -left-20 h-72 w-72 rounded-full bg-primary/20 blur-3xl animate-float -z-10" />
-//       <div
-//         className="absolute bottom-1/4 -right-20 h-96 w-96 rounded-full bg-primary-glow/20 blur-3xl animate-float -z-10"
-//         style={{ animationDelay: "2s" }}
-//       />
-
-//       <div className="container relative">
-//         <motion.div
-//           initial="hidden"
-//           animate="visible"
-//           variants={{
-//             hidden: {},
-//             visible: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
-//           }}
-//           className="max-w-4xl mx-auto text-center"
-//         >
-//           <motion.div
-//             variants={{
-//               hidden: { opacity: 0, y: 20 },
-//               visible: { opacity: 1, y: 0 },
-//             }}
-//             className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs font-medium mb-8"
-//           >
-//             <Sparkles className="h-3.5 w-3.5 text-primary" />
-//             <span className="text-muted-foreground">Open to Frontend • Backend • Full Stack Opportunities</span>
-//           </motion.div>
-
-//           <motion.h1
-//             variants={{
-//               hidden: { opacity: 0, y: 20 },
-//               visible: { opacity: 1, y: 0 },
-//             }}
-//             className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05] mb-6"
-//           >
-//             Md Gul Moajjam  
-//             <br />
-//             <span className="text-gradient">Faizy</span>
-//           </motion.h1>
-
-//           <motion.p
-//             variants={{
-//               hidden: { opacity: 0, y: 20 },
-//               visible: { opacity: 1, y: 0 },
-//             }}
-//             className="text-base sm:text-lg md:text-xl text-muted-foreground font-medium mb-3"
-//           >
-//            Frontend Developer • Backend Developer • Full Stack MERN Developer
-//           </motion.p>
-
-//           <motion.p
-//             variants={{
-//               hidden: { opacity: 0, y: 20 },
-//               visible: { opacity: 1, y: 0 },
-//             }}
-//             className="text-sm sm:text-base text-muted-foreground/80 max-w-2xl mx-auto mb-10"
-//           >
-//           I build modern, responsive, and scalable web applications using React.js, Next.js, TypeScript, Node.js, Express.js, MongoDB, and MySQL. Passionate about creating intuitive user experiences, robust backend systems, and production-ready full-stack applications.
-//           </motion.p>
-//           <motion.div className="flex flex-wrap justify-center gap-4 mb-3 text-sm text-muted-foreground">
-
-// <span>✔ 1.8+ Years Experience</span>
-
-// <span>✔ 10+ Projects</span>
-
-// <span>✔ Available Immediately</span>
-
-// </motion.div>
-
-//           <motion.div
-//             variants={{
-//               hidden: { opacity: 0, y: 20 },
-//               visible: { opacity: 1, y: 0 },
-//             }}
-//             className="flex flex-wrap items-center justify-center gap-3 mb-12"
-//           >
-//             <Button asChild size="lg" className="bg-gradient-primary text-primary-foreground shadow-elegant hover:shadow-glow transition-smooth border-0">
-//               <a href="#projects">
-//                 View Projects <ArrowRight className="ml-1 h-4 w-4" />
-//               </a>
-//             </Button>
-//             <Button asChild size="lg" variant="outline" className="glass">
-//               <a href="https://drive.google.com/file/d/18sUDLVHt9MB_HX6pu4tyeQ_h-xZUzUGK/view?usp=sharing" target="_blank" rel="noreferrer">
-//                 <Download className="mr-1 h-4 w-4" /> Download Resume
-//               </a>
-//             </Button>
-            
-//           </motion.div>
-
-//           <motion.div
-//             variants={{
-//               hidden: { opacity: 0 },
-//               visible: { opacity: 1 },
-//             }}
-//             className="flex items-center justify-center gap-4"
-//           >
-//             {[
-//               { icon: Github, href: "https://github.com/mdfaizy", label: "GitHub" },
-//               { icon: Linkedin, href: "https://linkedin.com/in/mdgmfaizy2002", label: "LinkedIn" },
-//               { icon: Mail, href: "mailto:mdgmfaizy@gmail.com", label: "Email" },
-//             ].map(({ icon: Icon, href, label }) => (
-//               <a
-//                 key={label}
-//                 href={href}
-//                 aria-label={label}
-//                 target="_blank"
-//                 rel="noreferrer"
-//                 className="h-10 w-10 grid place-items-center rounded-full glass text-muted-foreground hover:text-foreground hover:scale-110 transition-smooth"
-//               >
-//                 <Icon className="h-4 w-4" />
-//               </a>
-//             ))}
-//           </motion.div>
-//         </motion.div>
-//       </div>
-//     </section>
-//   );
-// };
-
-// export default Hero;
-
-import { motion } from "framer-motion";
-import { ArrowRight, Download, Github, Linkedin, Mail, Sparkles } from "lucide-react";
+import { motion, useReducedMotion } from "framer-motion";
+import { ArrowRight, CheckCircle2, ChevronDown, Download, Github, Linkedin, Mail, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import heroBg from "@/assets/hero-bg.jpg";
 
+// ── Variants ──────────────────────────────────────────────────────────────────
+const fadeUp = { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0 } };
+const fadeIn  = { hidden: { opacity: 0 },        visible: { opacity: 1 } };
+
+// ── Data ──────────────────────────────────────────────────────────────────────
+const highlights = [
+  { label: "2+ Years",   description: "Professional Experience" },
+  { label: "MERN + Next",  description: "Primary Stack"           },
+  { label: "Production",   description: "Web Applications"        },
+];
+
+const technologies = ["React.js", "Next.js", "TypeScript", "Node.js", "Express.js", "MongoDB", "MySQL"];
+
+const expertise = [
+  "Frontend Development",
+  "Backend & REST API Development",
+  "Database Design & Optimization",
+  "Authentication & RBAC",
+  "Real-time Applications",
+  "SaaS Application Development",
+];
+
+const socials = [
+  { icon: Github,   href: "https://github.com/mdfaizy",            label: "GitHub"   },
+  { icon: Linkedin, href: "https://linkedin.com/in/mdgmfaizy2002", label: "LinkedIn" },
+  { icon: Mail,     href: "mailto:mdgmfaizy@gmail.com",            label: "Email"    },
+];
+
+// ── Component ─────────────────────────────────────────────────────────────────
 const Hero = () => {
+  const shouldReduceMotion = useReducedMotion();
+
+  const container = {
+    hidden: {},
+    visible: {
+      transition: shouldReduceMotion ? {} : { staggerChildren: 0.08, delayChildren: 0.1 },
+    },
+  };
+
+  const t = (delay = 0) => ({
+    duration: shouldReduceMotion ? 0 : 0.55,
+    delay: shouldReduceMotion ? 0 : delay,
+  });
+
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center overflow-hidden pt-24 pb-16"
+      aria-label="Introduction"
+      className="relative min-h-[calc(100vh-4rem)] overflow-hidden"
     >
-      {/* Background layers with enhanced depth */}
-      <div className="absolute inset-0 -z-10">
-        <img
-          src={heroBg}
-          alt=""
-          aria-hidden="true"
-          width={1920}
-          height={1280}
-          className="absolute inset-0 w-full h-full object-cover opacity-20 dark:opacity-30"
-        />
-        <div className="absolute inset-0 bg-gradient-hero" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_120%,hsl(var(--primary)/0.15),transparent_60%)]" />
-        {/* subtle grid overlay for modern look */}
-        <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PHBhdGggZD0iTTM2IDM0djItSDI0di0yaDEyek0zNiAyNHYySDI0di0yaDEyeiIvPjwvZz48L2c+PC9zdmc+')] opacity-40" />
+      {/* ── Background ── */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        {!shouldReduceMotion && (
+          <>
+            <div className="absolute -left-32 top-1/4 h-80 w-80 rounded-full bg-primary/10 blur-3xl animate-float" />
+            <div className="absolute -right-32 bottom-1/4 h-96 w-96 rounded-full bg-primary-glow/10 blur-3xl animate-float" style={{ animationDelay: "2s" }} />
+          </>
+        )}
+        <div className="absolute left-1/2 top-1/2 h-[35rem] w-[35rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/5 blur-3xl" />
+        {/* Dot grid — more refined than line grid */}
+        <div className="absolute inset-0 bg-[radial-gradient(hsl(var(--border)/0.5)_1px,transparent_1px)] bg-[size:28px_28px] [mask-image:radial-gradient(ellipse_at_center,black_30%,transparent_70%)]" />
       </div>
 
-      {/* Floating orbs with refined animation */}
-      <div className="absolute top-1/4 -left-20 h-72 w-72 rounded-full bg-primary/20 blur-3xl animate-float -z-10" />
-      <div
-        className="absolute bottom-1/4 -right-20 h-96 w-96 rounded-full bg-primary-glow/20 blur-3xl animate-float -z-10"
-        style={{ animationDelay: "2s" }}
-      />
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[40rem] w-[40rem] rounded-full bg-primary/5 blur-3xl -z-10" />
+      <div className="container relative mx-auto flex min-h-[calc(100vh-4rem)] flex-col justify-center px-4 py-20 sm:py-24 lg:py-28">
+        <motion.div initial="hidden" animate="visible" variants={container} className="w-full">
 
-      <div className="container relative">
-        <motion.div
-          initial="hidden"
-          animate="visible"
-          variants={{
-            hidden: {},
-            visible: { transition: { staggerChildren: 0.1, delayChildren: 0.1 } },
-          }}
-          className="max-w-4xl mx-auto text-center"
-        >
-          {/* Badge */}
-          <motion.div
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              visible: { opacity: 1, y: 0 },
-            }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass text-xs font-medium mb-8 border border-primary/10 shadow-sm"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-primary" />
-            <span className="text-muted-foreground">Open to Frontend • Backend • Full Stack Opportunities</span>
-          </motion.div>
+          <div className="grid items-center gap-12 lg:grid-cols-[1.25fr_0.75fr] lg:gap-20">
 
-          {/* Name with gradient and glow */}
-          <motion.h1
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              visible: { opacity: 1, y: 0 },
-            }}
-            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold tracking-tight leading-[1.05] mb-6"
-          >
-            Md Gul Moajjam  
-            <br />
-            <span className="text-gradient relative inline-block">
-              Faizy
-              <span className="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-primary/50 via-primary to-primary/50 blur-sm" />
-            </span>
-          </motion.h1>
+            {/* ── LEFT ── */}
+            <div className="max-w-3xl">
 
-          {/* Titles */}
-          <motion.p
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              visible: { opacity: 1, y: 0 },
-            }}
-            className="text-base sm:text-lg md:text-xl text-muted-foreground font-medium mb-3"
-          >
-           Frontend Developer • Backend Developer • Full Stack MERN Developer
-          </motion.p>
-
-          <motion.p
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              visible: { opacity: 1, y: 0 },
-            }}
-            className="text-sm sm:text-base text-muted-foreground/80 max-w-2xl mx-auto mb-10"
-          >
-          I build modern, responsive, and scalable web applications using React.js, Next.js, TypeScript, Node.js, Express.js, MongoDB, and MySQL. Passionate about creating intuitive user experiences, robust backend systems, and production-ready full-stack applications.
-          </motion.p>
-
-          {/* Stats with icons and better styling */}
-          <motion.div
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              visible: { opacity: 1, y: 0 },
-            }}
-            className="flex flex-wrap justify-center gap-6 mb-8 text-sm text-muted-foreground"
-          >
-            <span className="flex items-center gap-2 bg-background/40 backdrop-blur-sm px-4 py-2 rounded-full border border-primary/10">
-              <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-              ✔ 1.8+ Years Experience
-            </span>
-            <span className="flex items-center gap-2 bg-background/40 backdrop-blur-sm px-4 py-2 rounded-full border border-primary/10">
-              <span className="w-2 h-2 rounded-full bg-blue-400" />
-              ✔ 10+ Projects
-            </span>
-            <span className="flex items-center gap-2 bg-background/40 backdrop-blur-sm px-4 py-2 rounded-full border border-primary/10">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              ✔ Available Immediately
-            </span>
-          </motion.div>
-
-          {/* Buttons with hover effects */}
-          <motion.div
-            variants={{
-              hidden: { opacity: 0, y: 20 },
-              visible: { opacity: 1, y: 0 },
-            }}
-            className="flex flex-wrap items-center justify-center gap-3 mb-12"
-          >
-            <Button asChild size="lg" className="bg-gradient-primary text-primary-foreground shadow-elegant hover:shadow-glow transition-smooth border-0 relative overflow-hidden group">
-              <a href="#projects">
-                <span className="relative z-10 flex items-center">
-                  View Projects <ArrowRight className="ml-1 h-4 w-4 transition-transform group-hover:translate-x-1" />
+              {/* Availability badge */}
+              <motion.div variants={fadeUp} className="mb-7 inline-flex items-center gap-2.5 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-xs font-medium text-muted-foreground backdrop-blur-sm">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-75" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
                 </span>
-                <span className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300" />
-              </a>
-            </Button>
-            <Button asChild size="lg" variant="outline" className="glass border-primary/20 hover:border-primary/40 backdrop-blur-sm">
-              <a href="https://drive.google.com/file/d/18sUDLVHt9MB_HX6pu4tyeQ_h-xZUzUGK/view?usp=sharing" target="_blank" rel="noreferrer">
-                <Download className="mr-1 h-4 w-4" /> Download Resume
-              </a>
-            </Button>
-          </motion.div>
+                Open to Full Stack Developer Opportunities
+              </motion.div>
 
-          {/* Social icons with tooltip-like effect */}
-          <motion.div
-            variants={{
-              hidden: { opacity: 0 },
-              visible: { opacity: 1 },
-            }}
-            className="flex items-center justify-center gap-4"
-          >
-            {[
-              { icon: Github, href: "https://github.com/mdfaizy", label: "GitHub" },
-              { icon: Linkedin, href: "https://linkedin.com/in/mdgmfaizy2002", label: "LinkedIn" },
-              { icon: Mail, href: "mailto:mdgmfaizy@gmail.com", label: "Email" },
-            ].map(({ icon: Icon, href, label }) => (
-              <a
-                key={label}
-                href={href}
-                aria-label={label}
-                target="_blank"
-                rel="noreferrer"
-                className="relative h-10 w-10 grid place-items-center rounded-full glass text-muted-foreground hover:text-foreground hover:scale-110 transition-all duration-300 border border-transparent hover:border-primary/20 group"
-              >
-                <Icon className="h-4 w-4" />
-                <span className="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[10px] opacity-0 group-hover:opacity-100 transition-opacity bg-background/80 px-2 py-0.5 rounded backdrop-blur-sm whitespace-nowrap">
-                  {label}
+              {/* Mono intro */}
+              <motion.p variants={fadeUp} className="mb-2 font-mono text-sm font-medium tracking-widest text-primary">
+                HELLO, I'M
+              </motion.p>
+
+              {/* Name */}
+              <motion.h1 variants={fadeUp} className="text-5xl font-bold tracking-tight sm:text-6xl md:text-7xl lg:text-[5rem] lg:leading-[1.03]">
+                MD GUL
+                <br />
+                <span className="relative inline-block bg-gradient-to-r from-primary via-primary-glow to-primary bg-clip-text text-transparent">
+                  MOAJJAM FAIZY
+                  <span aria-hidden="true" className="absolute -bottom-1.5 left-0 h-0.5 w-full rounded-full bg-gradient-to-r from-primary/40 via-primary to-primary/40 blur-[2px]" />
                 </span>
-              </a>
-            ))}
+              </motion.h1>
+
+              {/* Role */}
+              <motion.div variants={fadeUp} className="mt-5 flex flex-wrap items-center gap-3">
+                <h2 className="text-xl font-semibold sm:text-2xl">Full Stack Developer</h2>
+                <span className="h-4 w-px bg-border" aria-hidden="true" />
+                <p className="text-base text-muted-foreground">MERN · Next.js · TypeScript</p>
+              </motion.div>
+
+              {/* Value prop — trimmed: no repeated "scalable, production-ready" */}
+              <motion.p variants={fadeUp} className="mt-5 max-w-xl text-base leading-7 text-muted-foreground">
+                I build{" "}
+                <span className="font-medium text-foreground">scalable, responsive, production-ready web applications</span>{" "}
+                with a focus on clean architecture, performance, and reliable user experiences.
+              </motion.p>
+
+              {/* Tech pills */}
+              <motion.div variants={fadeUp} className="mt-6 flex flex-wrap gap-2">
+                {technologies.map((tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-md border border-border/60 bg-card/60 px-3 py-1.5 text-xs font-medium text-muted-foreground backdrop-blur-sm transition-colors hover:border-primary/30 hover:text-foreground"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </motion.div>
+
+              {/* CTAs */}
+              <motion.div variants={fadeUp} className="mt-8 flex flex-wrap items-center gap-3">
+                <Button asChild size="lg" className="group relative overflow-hidden bg-gradient-primary text-primary-foreground shadow-elegant transition-all hover:shadow-glow">
+                  <a href="#projects">
+                    <span className="relative z-10 flex items-center gap-2">
+                      View Projects
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
+                    </span>
+                    {/* Diagonal shine sweep */}
+                    <span aria-hidden="true" className="absolute inset-0 -translate-x-full skew-x-12 bg-white/15 transition-transform duration-500 group-hover:translate-x-full" />
+                  </a>
+                </Button>
+
+                <Button asChild size="lg" variant="outline" className="border-border/70 bg-background/40 backdrop-blur-sm transition-all hover:border-primary/40 hover:bg-primary/5">
+                  <a href="/" download="Md_Gul_Moajjam_Faizy_Resume.pdf">
+                    <Download className="mr-2 h-4 w-4" aria-hidden="true" />
+                    Download Resume
+                  </a>
+                </Button>
+              </motion.div>
+
+              {/* Socials */}
+              <motion.div variants={fadeIn} className="mt-8 flex items-center gap-3">
+                <span className="text-xs text-muted-foreground">Connect</span>
+                <div className="h-px w-6 bg-border" aria-hidden="true" />
+                {socials.map(({ icon: Icon, href, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="grid h-9 w-9 place-items-center rounded-lg border border-border/60 bg-card/50 text-muted-foreground transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+                  >
+                    <Icon className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                ))}
+              </motion.div>
+            </div>
+
+            {/* ── RIGHT — Recruiter card (desktop only) ── */}
+            <motion.div
+              initial={{ opacity: 0, x: 30 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={t(0.3)}
+              className="hidden lg:block"
+            >
+              <div className="relative">
+                {/* Decorative shapes */}
+                <div aria-hidden="true" className="absolute -bottom-4 -left-4 -z-10 h-24 w-24 rounded-2xl border border-primary/10 bg-primary/5" />
+                <div aria-hidden="true" className="absolute -right-3 -top-3 -z-10 h-16 w-16 rounded-full border border-primary/10 bg-primary/5" />
+
+                {/* Card */}
+                <div className="relative overflow-hidden rounded-3xl border border-border/60 bg-card/60 p-6 shadow-elegant backdrop-blur-xl">
+                  <div aria-hidden="true" className="absolute right-0 top-0 h-40 w-40 rounded-full bg-primary/10 blur-3xl" />
+
+                  <div className="relative space-y-5">
+                    {/* Header */}
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">Developer Profile</p>
+                        <h3 className="mt-1 text-lg font-semibold">Recruiter Snapshot</h3>
+                      </div>
+                      <div className="grid h-10 w-10 place-items-center rounded-xl bg-primary/10 text-primary">
+                        <Sparkles className="h-5 w-5" aria-hidden="true" />
+                      </div>
+                    </div>
+
+                    {/* Highlights */}
+                    <div className="space-y-2.5">
+                      {highlights.map(({ label, description }) => (
+                        <div key={label} className="flex items-center gap-3 rounded-xl border border-border/50 bg-background/40 px-3 py-2.5">
+                          <div className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-primary/10">
+                            <CheckCircle2 className="h-4 w-4 text-primary" aria-hidden="true" />
+                          </div>
+                          <div>
+                            <p className="text-sm font-semibold">{label}</p>
+                            <p className="text-xs text-muted-foreground">{description}</p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+
+                    <div className="h-px bg-border/60" aria-hidden="true" />
+
+                    {/* Expertise */}
+                    <div>
+                      <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.2em] text-primary">Core Expertise</p>
+                      <ul className="space-y-1.5">
+                        {expertise.map((item) => (
+                          <li key={item} className="flex items-center gap-2 text-xs text-muted-foreground">
+                            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Availability footer */}
+                    <div className="rounded-xl border border-green-500/15 bg-green-500/5 p-3">
+                      <div className="flex items-center gap-2">
+                        <span className="h-2 w-2 shrink-0 animate-pulse rounded-full bg-green-500" aria-hidden="true" />
+                        <span className="text-xs font-medium">Currently open to opportunities</span>
+                      </div>
+                      <p className="mt-0.5 pl-4 text-[11px] text-muted-foreground">Full Stack · MERN · Next.js</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* ── Mobile highlights ── */}
+          <motion.div variants={fadeUp} className="mt-10 lg:hidden">
+            <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
+              {highlights.map(({ label, description }) => (
+                <div key={label} className="rounded-xl border border-border/60 bg-card/50 p-4 backdrop-blur-sm">
+                  <div className="flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <span className="text-sm font-semibold">{label}</span>
+                  </div>
+                  <p className="mt-1 pl-6 text-xs text-muted-foreground">{description}</p>
+                </div>
+              ))}
+            </div>
           </motion.div>
 
-         
-
-          {/* Left side decorative element */}
-          <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.8, duration: 0.6 }}
-            className="absolute -left-8 top-1/2 hidden lg:flex flex-col items-start gap-1"
-          >
-            <div className="h-12 w-0.5 bg-gradient-to-b from-primary/0 via-primary/40 to-primary/0" />
-            <span className="text-[10px] tracking-widest text-muted-foreground/50 [writing-mode:vertical-rl]">
-              AVAILABLE
-            </span>
-          </motion.div>
         </motion.div>
+
+        {/* ── Scroll indicator ── */}
+        {!shouldReduceMotion && (
+          <motion.a
+            href="#about"
+            aria-label="Scroll to About section"
+            initial={{ opacity: 0, y: -6 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 1.6, duration: 0.4 }}
+            className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 text-muted-foreground/40 hover:text-muted-foreground transition-colors"
+          >
+            <motion.div animate={{ y: [0, 5, 0] }} transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}>
+              <ChevronDown className="h-5 w-5" aria-hidden="true" />
+            </motion.div>
+          </motion.a>
+        )}
       </div>
     </section>
   );
