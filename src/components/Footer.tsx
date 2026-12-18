@@ -1,210 +1,94 @@
-import {
-  ArrowUp,
-  Github,
-  Linkedin,
-  Mail,
-  ExternalLink,
-} from "lucide-react";
-
-const navigation = [
-  { label: "About", href: "#about" },
-  { label: "Skills", href: "#skills" },
-  { label: "Experience", href: "#experience" },
-  { label: "Projects", href: "#projects" },
-  { label: "Contact", href: "#contact" },
-];
-
-const socialLinks = [
-  {
-    icon: Github,
-    label: "GitHub",
-    href: "https://github.com/mdfaizy",
-  },
-  {
-    icon: Linkedin,
-    label: "LinkedIn",
-    href: "https://linkedin.com/in/mdgmfaizy",
-  },
-  {
-    icon: Mail,
-    label: "Email",
-    href: "mailto:mdgmfaizy@gmail.com",
-  },
-];
+import { ArrowUp, Github, Linkedin, Mail } from "lucide-react";
+import { navLinks, profile } from "@/data/portfolio";
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
+  const year = new Date().getFullYear();
 
   return (
-    <footer className="relative overflow-hidden border-t border-border/60 bg-card/20">
-      {/* =========================================================
-          BACKGROUND DECORATION
-      ========================================================= */}
-
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-[10%] top-0 h-64 w-64 rounded-full bg-primary/5 blur-3xl" />
-
-        <div className="absolute bottom-0 right-[10%] h-64 w-64 rounded-full bg-primary/5 blur-3xl" />
-      </div>
-
-      <div className="container mx-auto px-4 py-12 sm:py-14">
-        {/* =========================================================
-            TOP SECTION
-        ========================================================= */}
-
-        <div className="grid gap-10 md:grid-cols-[1.5fr_1fr_1fr]">
-          {/* =======================================================
-              BRAND
-          ======================================================= */}
-
-          <div className="max-w-md">
+    <footer className="border-t border-border/70 bg-background">
+      <div className="container py-12">
+        <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr]">
+          <div>
             <a
               href="#home"
-              className="inline-block"
-              aria-label="Go to homepage"
+              className="inline-flex items-center gap-1.5 text-lg font-semibold tracking-tight text-foreground"
             >
-              <h3 className="text-2xl font-bold tracking-tight">
-                MD Gul Moajjam{" "}
-                <span className="bg-gradient-to-r from-primary via-primary-glow to-primary bg-clip-text text-transparent">
-                  Faizy
-                </span>
-              </h3>
+              <span>Faizy</span>
+              <span className="font-mono text-sm font-medium text-primary">
+                .dev
+              </span>
             </a>
-
-            <p className="mt-3 text-sm leading-6 text-muted-foreground">
-              Full Stack Developer specializing in MERN, Next.js,
-              TypeScript, MongoDB, and MySQL. I build scalable,
-              responsive, and production-ready web applications.
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-muted-foreground">
+              Frontend &amp; Full Stack Developer specializing in React.js,
+              Next.js, TypeScript, Node.js, Prisma, MySQL, and MongoDB.
             </p>
-
-            {/* Availability */}
-
-            <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-green-500/15 bg-green-500/5 px-3 py-1.5">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-60" />
-
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-500" />
-              </span>
-
-              <span className="text-xs font-medium text-muted-foreground">
-                Open to opportunities
-              </span>
-            </div>
+            <p className="mt-3 font-mono text-xs text-muted-foreground">
+              {profile.locations.join(" · ")}
+            </p>
           </div>
 
-          {/* =======================================================
-              NAVIGATION
-          ======================================================= */}
-
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
               Navigation
             </p>
-
-            <nav
-              aria-label="Footer navigation"
-              className="mt-4 grid grid-cols-2 gap-x-6 gap-y-3"
-            >
-              {navigation.map((item) => (
+            <nav aria-label="Footer navigation" className="mt-4 grid grid-cols-2 gap-2.5">
+              {navLinks.map((link) => (
                 <a
-                  key={item.label}
-                  href={item.href}
-                  className="text-sm text-muted-foreground transition-colors duration-200 hover:text-primary"
+                  key={link.id}
+                  href={link.href}
+                  className="text-sm text-muted-foreground transition-colors hover:text-foreground"
                 >
-                  {item.label}
+                  {link.label}
                 </a>
               ))}
             </nav>
           </div>
 
-          {/* =======================================================
-              CONNECT
-          ======================================================= */}
-
           <div>
-            <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-primary">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-primary">
               Connect
             </p>
-
-            <div className="mt-4 space-y-2">
-              {socialLinks.map((social) => {
-                const Icon = social.icon;
-
-                return (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target={
-                      social.label === "Email" ? undefined : "_blank"
-                    }
-                    rel={
-                      social.label === "Email"
-                        ? undefined
-                        : "noopener noreferrer"
-                    }
-                    className="group flex items-center gap-3 rounded-lg px-2 py-2 text-sm text-muted-foreground transition-all duration-200 hover:bg-primary/5 hover:text-primary"
-                  >
-                    <Icon
-                      className="h-4 w-4"
-                      aria-hidden="true"
-                    />
-
-                    <span>{social.label}</span>
-
-                    {social.label !== "Email" && (
-                      <ExternalLink
-                        className="ml-auto h-3 w-3 opacity-0 transition-all group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-60"
-                        aria-hidden="true"
-                      />
-                    )}
-                  </a>
-                );
-              })}
+            <div className="mt-4 flex flex-col gap-2.5">
+              <a
+                href={profile.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <Github className="h-4 w-4 text-primary" aria-hidden="true" />
+                GitHub
+              </a>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <Linkedin className="h-4 w-4 text-primary" aria-hidden="true" />
+                LinkedIn
+              </a>
+              <a
+                href={`mailto:${profile.email}`}
+                className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
+              >
+                <Mail className="h-4 w-4 text-primary" aria-hidden="true" />
+                {profile.email}
+              </a>
             </div>
           </div>
         </div>
 
-        {/* =========================================================
-            DIVIDER
-        ========================================================= */}
-
-        <div className="my-10 h-px bg-border/50" />
-
-        {/* =========================================================
-            BOTTOM
-        ========================================================= */}
-
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-          {/* Copyright */}
-
-          <p className="text-xs text-muted-foreground sm:text-sm">
-            © {currentYear}{" "}
-            <span className="font-medium text-foreground">
-              MD Gul Moajjam Faizy
-            </span>
-            . All rights reserved.
+        <div className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-border/60 pt-6 sm:flex-row sm:items-center">
+          <p className="text-xs text-muted-foreground">
+            © {year} MD Gul Moajjam Faizy. Built with React, TypeScript, Vite &amp; Tailwind CSS.
           </p>
-
-          {/* Right side */}
-
-          <div className="flex items-center gap-4">
-            <span className="hidden text-xs text-muted-foreground sm:inline">
-              Built with React & Next.js
-            </span>
-
-            <a
-              href="#home"
-              className="group inline-flex items-center gap-2 rounded-full border border-border/60 bg-background/40 px-3.5 py-2 text-xs font-medium text-muted-foreground transition-all duration-200 hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
-              aria-label="Back to top"
-            >
-              Back to Top
-
-              <ArrowUp
-                className="h-3.5 w-3.5 transition-transform duration-200 group-hover:-translate-y-0.5"
-                aria-hidden="true"
-              />
-            </a>
-          </div>
+          <a
+            href="#home"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-border/80 bg-card px-3 py-1.5 text-xs font-medium text-muted-foreground transition-colors hover:border-primary/40 hover:text-foreground"
+          >
+            Back to top
+            <ArrowUp className="h-3.5 w-3.5" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </footer>

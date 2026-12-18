@@ -1,653 +1,478 @@
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
 import { z } from "zod";
+import { toast } from "sonner";
 import {
+  AlertCircle,
+  ArrowUpRight,
+  Check,
+  CheckCircle2,
+  Copy,
   Github,
   Linkedin,
+  Loader2,
   Mail,
-  Send,
-  Phone,
   MapPin,
-  CheckCircle2,
-  ArrowUpRight,
-  MessageSquare,
+  Send,
 } from "lucide-react";
-
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-
-// ============================================================================
-// VALIDATION
-// ============================================================================
+import { profile } from "@/data/portfolio";
 
 const contactSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(2, "Please enter your name.")
-    .max(100, "Name is too long."),
-
+    .min(2, "Please enter your name (at least 2 characters).")
+    .max(100, "Name cannot exceed 100 characters."),
   email: z
     .string()
     .trim()
     .email("Please enter a valid email address.")
-    .max(255, "Email is too long."),
-
+    .max(255, "Email cannot exceed 255 characters."),
+  subject: z
+    .string()
+    .trim()
+    .min(3, "Please enter a subject (at least 3 characters).")
+    .max(150, "Subject cannot exceed 150 characters."),
   message: z
     .string()
     .trim()
-    .min(10, "Message should be at least 10 characters.")
-    .max(1000, "Message should not exceed 1000 characters."),
+    .min(10, "Message must be at least 10 characters.")
+    .max(2000, "Message cannot exceed 2000 characters."),
+  honeypot: z.string().max(0).optional(),
 });
 
-type ContactFormData = z.infer<typeof contactSchema>;
+type ContactFormState = {
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  honeypot: string;
+};
 
-type FormErrors = Partial<Record<keyof ContactFormData, string>>;
+type FormErrors = Partial<Record<keyof ContactFormState, string>>;
 
-// ============================================================================
-// CONTACT INFORMATION
-// ============================================================================
-
-const contactDetails = [
-  {
-    icon: Mail,
-    label: "Email",
-    value: "mdgmfaizy@gmail.com",
-    href: "mailto:mdgmfaizy@gmail.com",
-  },
-  {
-    icon: Phone,
-    label: "Phone",
-    value: "+91 7254065338",
-    href: "tel:+917254065338",
-  },
-  {
-    icon: MapPin,
-    label: "Location",
-    value: "New Delhi, India",
-    href: undefined,
-  },
-];
-
-// ============================================================================
-// SOCIAL LINKS
-// ============================================================================
-
-const socialLinks = [
-  {
-    icon: Linkedin,
-    label: "LinkedIn",
-    href: "https://linkedin.com/in/mdgmfaizy",
-  },
-  {
-    icon: Github,
-    label: "GitHub",
-    href: "https://github.com/mdfaizy",
-  },
-];
-
-// ============================================================================
-// MAIN COMPONENT
-// ============================================================================
+const initialFormState: ContactFormState = {
+  name: "",
+  email: "",
+  subject: "",
+  message: "",
+  honeypot: "",
+};
 
 const Contact = () => {
   const shouldReduceMotion = useReducedMotion();
-
-  const [formData, setFormData] = useState<ContactFormData>({
-    name: "",
-    email: "",
-    message: "",
-  });
-
+  const [formData, setFormData] = useState<ContactFormState>(initialFormState);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitStatus, setSubmitStatus] = useState<{
+    type: "success" | "error";
+    message: string;
+  } | null>(null);
 
-  // ==========================================================================
-  // INPUT CHANGE
-  // ==========================================================================
-
-  const handleChange = (
-    field: keyof ContactFormData,
-    value: string,
-  ) => {
-    setFormData((current) => ({
-      ...current,
-      [field]: value,
-    }));
-
-    // Clear field error while typing
-    if (errors[field]) {
-      setErrors((current) => ({
-        ...current,
-        [field]: undefined,
-      }));
-    }
-
-    if (isSubmitted) {
-      setIsSubmitted(false);
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopied(true);
+      toast.success("Email copied to clipboard");
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch {
+      toast.error(`Copy failed. Email: ${profile.email}`);
     }
   };
 
-  // ==========================================================================
-  // FORM SUBMIT
-  // ==========================================================================
+  const handleChange = (field: keyof ContactFormState, value: string) => {
+    setFormData((prev) => ({ ...prev, [field]: value }));
+    if (errors[field]) {
+      setErrors((prev) => ({ ...prev, [field]: undefined }));
+    }
+    if (submitStatus) {
+      setSubmitStatus(null);
+    }
+  };
 
-  const handleSubmit = (
-    event: React.FormEvent<HTMLFormElement>,
-  ) => {
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    const result = contactSchema.safeParse(formData);
+    // Spam honeypot guard
+    if (formData.honeypot.trim().length > 0) {
+      return;
+    }
 
-    if (!result.success) {
+    const parsed = contactSchema.safeParse(formData);
+    if (!parsed.success) {
       const nextErrors: FormErrors = {};
-
-      result.error.issues.forEach((issue) => {
-        const field = issue.path[0] as keyof ContactFormData;
-
-        if (!nextErrors[field]) {
-          nextErrors[field] = issue.message;
+      for (const issue of parsed.error.issues) {
+        const key = issue.path[0] as keyof ContactFormState;
+        if (!nextErrors[key]) {
+          nextErrors[key] = issue.message;
         }
-      });
-
+      }
       setErrors(nextErrors);
       return;
     }
 
     setErrors({});
+    setSubmitting(true);
+    setSubmitStatus(null);
 
-    // ------------------------------------------------------------------------
-    // Mailto fallback
-    //
-    // This does not require a backend.
-    // Replace this later with your own API / email service.
-    // ------------------------------------------------------------------------
+    try {
+      const endpoint = import.meta.env.VITE_CONTACT_ENDPOINT || "/api/contact";
+      const response = await fetch(endpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: parsed.data.name,
+          email: parsed.data.email,
+          subject: parsed.data.subject,
+          message: parsed.data.message,
+          honeypot: formData.honeypot,
+        }),
+      });
 
-    const subject = encodeURIComponent(
-      `Portfolio Contact — ${result.data.name}`,
-    );
+      let payload: { message?: string; error?: string } = {};
+      const contentType = response.headers.get("content-type") ?? "";
+      if (contentType.includes("application/json")) {
+        payload = (await response.json()) as { message?: string; error?: string };
+      }
 
-    const body = encodeURIComponent(
-      `Name: ${result.data.name}\n` +
-        `Email: ${result.data.email}\n\n` +
-        `Message:\n${result.data.message}`,
-    );
+      if (!response.ok) {
+        throw new Error(
+          payload.error ||
+            "Unable to deliver message right now. Please email mdgmfaizy@gmail.com directly.",
+        );
+      }
 
-    window.location.href =
-      `mailto:mdgmfaizy@gmail.com?subject=${subject}&body=${body}`;
-
-    setIsSubmitted(true);
+      setFormData(initialFormState);
+      const successMsg =
+        payload.message || "Thank you! Your message has been sent successfully.";
+      setSubmitStatus({ type: "success", message: successMsg });
+      toast.success("Message sent");
+    } catch (err) {
+      const errorMsg =
+        err instanceof Error
+          ? err.message
+          : "Unable to send message right now. Please email mdgmfaizy@gmail.com directly.";
+      setSubmitStatus({ type: "error", message: errorMsg });
+      toast.error("Message could not be delivered");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
     <section
       id="contact"
-      className="relative overflow-hidden py-20 sm:py-24 lg:py-28"
+      aria-labelledby="contact-heading"
+      className="border-t border-border/60 bg-surface/40 py-20 sm:py-24 lg:py-28"
     >
-      {/* ====================================================================
-          BACKGROUND
-      ==================================================================== */}
-
-      <div className="pointer-events-none absolute inset-0 -z-10">
-        <div className="absolute left-[10%] top-20 h-72 w-72 rounded-full bg-primary/5 blur-3xl" />
-
-        <div className="absolute bottom-10 right-[10%] h-80 w-80 rounded-full bg-primary/5 blur-3xl" />
-
-        <div className="absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-primary/5 blur-3xl" />
-      </div>
-
-      <div className="container mx-auto px-4">
-        {/* ==================================================================
-            HEADER
-        ================================================================== */}
-
+      <div className="container">
         <motion.div
-          initial={{
-            opacity: 0,
-            y: shouldReduceMotion ? 0 : 30,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-            margin: "-100px",
-          }}
-          transition={{
-            duration: 0.6,
-          }}
-          className="mb-12 max-w-3xl"
+          initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.05 }}
+          transition={{ duration: 0.45 }}
+          className="mb-12 max-w-2xl"
         >
-          {/* Label */}
-
-          <p className="mb-3 inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 font-mono text-xs tracking-widest text-primary">
-            <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-
-            06 — CONTACT
+          <p className="font-mono text-xs uppercase tracking-[0.2em] text-primary">
+            05 / Contact
           </p>
-
-          {/* Heading */}
-
-          <h2 className="text-4xl font-bold tracking-tight sm:text-5xl">
-            Let's Work{" "}
-            <span className="bg-gradient-to-r from-primary via-primary-glow to-primary bg-clip-text text-transparent">
-              Together
-            </span>
+          <h2
+            id="contact-heading"
+            className="mt-3 text-3xl font-bold tracking-tight text-foreground sm:text-4xl"
+          >
+            Have a Project or Opportunity in Mind?
           </h2>
-
-          {/* Description */}
-
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            I'm open to Full Stack Developer opportunities, freelance
-            projects, and professional collaborations. If you have an
-            opportunity or project in mind, I'd be happy to connect.
+          <p className="mt-3 text-base leading-relaxed text-muted-foreground">
+            Open to Frontend Developer and Full Stack Developer roles in Noida,
+            Delhi NCR, Gurgaon, and Remote. Feel free to reach out directly or
+            send a message below.
           </p>
         </motion.div>
 
-        {/* ==================================================================
-            MAIN GRID
-        ================================================================== */}
-
-        <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-8">
-          {/* =================================================================
-              LEFT — CONTACT INFORMATION
-          ================================================================= */}
-
+        <div className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:gap-8">
+          {/* Left — Direct Contact & Links */}
           <motion.div
-            initial={{
-              opacity: 0,
-              x: shouldReduceMotion ? 0 : -25,
-            }}
-            whileInView={{
-              opacity: 1,
-              x: 0,
-            }}
-            viewport={{
-              once: true,
-              margin: "-80px",
-            }}
-            transition={{
-              duration: 0.6,
-            }}
-            className="flex flex-col"
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.45 }}
+            className="flex flex-col justify-between rounded-2xl border border-border/80 bg-card/85 p-6 sm:p-8"
           >
-            <div className="h-full rounded-2xl border border-border/60 bg-card/70 p-6 backdrop-blur-sm sm:p-7">
-              {/* Header */}
+            <div className="space-y-6">
+              <div>
+                <h3 className="text-lg font-semibold text-foreground">
+                  Direct Contact
+                </h3>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  Fastest way to reach me for interviews or project inquiries.
+                </p>
+              </div>
 
-              <div className="flex items-start gap-4">
-                <div className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-primary/20 bg-primary/10 text-primary">
-                  <MessageSquare
-                    className="h-5 w-5"
+              {/* Email with one-click copy */}
+              <div className="rounded-xl border border-border/80 bg-surface/70 p-4">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                  Email Address
+                </p>
+                <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+                  <a
+                    href={`mailto:${profile.email}`}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-foreground transition-colors hover:text-primary"
+                  >
+                    <Mail className="h-4 w-4 text-primary" aria-hidden="true" />
+                    <span>{profile.email}</span>
+                  </a>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    onClick={handleCopyEmail}
+                    aria-label="Copy email address"
+                    className="h-8 gap-1.5 border-border/80 bg-card text-xs"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-400" aria-hidden="true" />
+                        Copied
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        Copy
+                      </>
+                    )}
+                  </Button>
+                </div>
+              </div>
+
+              {/* Locations */}
+              <div className="rounded-xl border border-border/80 bg-surface/70 p-4">
+                <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                  Target Locations
+                </p>
+                <p className="mt-2 inline-flex items-center gap-2 text-sm text-foreground">
+                  <MapPin className="h-4 w-4 text-primary" aria-hidden="true" />
+                  {profile.locations.join(" · ")}
+                </p>
+              </div>
+            </div>
+
+            {/* Social Links */}
+            <div className="mt-8 border-t border-border/60 pt-6">
+              <p className="mb-3 font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
+                Professional Profiles
+              </p>
+              <div className="grid grid-cols-2 gap-3">
+                <a
+                  href={profile.linkedin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between rounded-xl border border-border/80 bg-surface/70 px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary/45 hover:text-primary"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Linkedin className="h-4 w-4 text-primary" aria-hidden="true" />
+                    LinkedIn
+                  </span>
+                  <ArrowUpRight
+                    className="h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
                     aria-hidden="true"
                   />
-                </div>
-
-                <div>
-                  <h3 className="font-semibold text-foreground">
-                    Get in touch
-                  </h3>
-
-                  <p className="mt-1 text-xs leading-relaxed text-muted-foreground">
-                    I'm available for professional opportunities and
-                    development projects.
-                  </p>
-                </div>
-              </div>
-
-              {/* Contact details */}
-
-              <div className="mt-8 space-y-3">
-                {contactDetails.map((item) => {
-                  const Icon = item.icon;
-
-                  const content = (
-                    <div className="flex items-center gap-3 rounded-xl border border-border/50 bg-background/40 p-3.5 transition-all duration-300 hover:border-primary/20 hover:bg-primary/5">
-                      <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-primary/10 text-primary">
-                        <Icon
-                          className="h-4 w-4"
-                          aria-hidden="true"
-                        />
-                      </div>
-
-                      <div className="min-w-0">
-                        <p className="text-[10px] uppercase tracking-wider text-muted-foreground">
-                          {item.label}
-                        </p>
-
-                        <p className="mt-0.5 truncate text-sm font-medium text-foreground">
-                          {item.value}
-                        </p>
-                      </div>
-                    </div>
-                  );
-
-                  if (item.href) {
-                    return (
-                      <a
-                        key={item.label}
-                        href={item.href}
-                        className="block"
-                      >
-                        {content}
-                      </a>
-                    );
-                  }
-
-                  return (
-                    <div key={item.label}>
-                      {content}
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Availability */}
-
-              <div className="mt-6 rounded-xl border border-green-500/10 bg-green-500/5 p-4">
-                <div className="flex items-center gap-2">
-                  <span className="relative flex h-2.5 w-2.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-green-400 opacity-60" />
-
-                    <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-green-500" />
+                </a>
+                <a
+                  href={profile.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group flex items-center justify-between rounded-xl border border-border/80 bg-surface/70 px-4 py-3 text-sm font-medium text-foreground transition-colors hover:border-primary/45 hover:text-primary"
+                >
+                  <span className="inline-flex items-center gap-2">
+                    <Github className="h-4 w-4 text-primary" aria-hidden="true" />
+                    GitHub
                   </span>
-
-                  <span className="text-sm font-medium text-foreground">
-                    Open to opportunities
-                  </span>
-                </div>
-
-                <p className="mt-2 pl-4 text-xs leading-relaxed text-muted-foreground">
-                  Full Stack Developer · MERN · Next.js · TypeScript
-                </p>
-              </div>
-
-              {/* Social links */}
-
-              <div className="mt-auto pt-8">
-                <p className="mb-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted-foreground">
-                  Connect with me
-                </p>
-
-                <div className="flex gap-2">
-                  {socialLinks.map((social) => {
-                    const Icon = social.icon;
-
-                    return (
-                      <a
-                        key={social.label}
-                        href={social.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={social.label}
-                        className="group flex items-center gap-2 rounded-lg border border-border/60 bg-background/40 px-3 py-2 text-xs font-medium text-muted-foreground transition-all duration-300 hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
-                      >
-                        <Icon
-                          className="h-4 w-4"
-                          aria-hidden="true"
-                        />
-
-                        {social.label}
-
-                        <ArrowUpRight
-                          className="h-3 w-3 opacity-50 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    );
-                  })}
-                </div>
+                  <ArrowUpRight
+                    className="h-4 w-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-primary"
+                    aria-hidden="true"
+                  />
+                </a>
               </div>
             </div>
           </motion.div>
 
-          {/* =================================================================
-              RIGHT — CONTACT FORM
-          ================================================================= */}
-
+          {/* Right — Validated Contact Form */}
           <motion.div
-            initial={{
-              opacity: 0,
-              x: shouldReduceMotion ? 0 : 25,
-            }}
-            whileInView={{
-              opacity: 1,
-              x: 0,
-            }}
-            viewport={{
-              once: true,
-              margin: "-80px",
-            }}
-            transition={{
-              duration: 0.6,
-              delay: shouldReduceMotion ? 0 : 0.1,
-            }}
+            initial={{ opacity: 0, y: shouldReduceMotion ? 0 : 18 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.05 }}
+            transition={{ duration: 0.45, delay: shouldReduceMotion ? 0 : 0.06 }}
           >
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="rounded-2xl border border-border/60 bg-card/70 p-6 shadow-elegant backdrop-blur-sm sm:p-8"
+              className="rounded-2xl border border-border/80 bg-card/85 p-6 sm:p-8"
             >
-              {/* Form heading */}
-
-              <div className="mb-7">
-                <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-primary">
-                  Send a message
-                </p>
-
-                <h3 className="mt-1 text-xl font-semibold">
-                  Tell me about your opportunity
-                </h3>
-
-                <p className="mt-1 text-xs text-muted-foreground">
-                  I'll get back to you as soon as possible.
-                </p>
+              {/* Hidden honeypot field for spam protection */}
+              <div className="hidden" aria-hidden="true">
+                <Label htmlFor="contact-company-website">Company Website</Label>
+                <Input
+                  id="contact-company-website"
+                  name="companyWebsite"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={formData.honeypot}
+                  onChange={(e) => handleChange("honeypot", e.target.value)}
+                />
               </div>
 
-              {/* ============================================================
-                  NAME + EMAIL
-              ============================================================ */}
-
-              <div className="grid gap-5 sm:grid-cols-2">
-                {/* Name */}
-
+              <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-2">
-                  <Label htmlFor="name">
-                    Name
-                  </Label>
-
+                  <Label htmlFor="contact-name">Name</Label>
                   <Input
-                    id="name"
+                    id="contact-name"
                     name="name"
                     value={formData.name}
-                    onChange={(event) =>
-                      handleChange("name", event.target.value)
-                    }
+                    onChange={(e) => handleChange("name", e.target.value)}
                     placeholder="Your name"
-                    maxLength={100}
                     autoComplete="name"
+                    maxLength={100}
+                    disabled={submitting}
                     aria-invalid={Boolean(errors.name)}
-                    aria-describedby={
-                      errors.name ? "name-error" : undefined
-                    }
+                    aria-describedby={errors.name ? "contact-name-error" : undefined}
+                    className="bg-surface/70"
                   />
-
                   {errors.name && (
-                    <p
-                      id="name-error"
-                      className="text-xs text-destructive"
-                    >
+                    <p id="contact-name-error" className="text-xs text-destructive">
                       {errors.name}
                     </p>
                   )}
                 </div>
 
-                {/* Email */}
-
                 <div className="space-y-2">
-                  <Label htmlFor="email">
-                    Email
-                  </Label>
-
+                  <Label htmlFor="contact-email">Email</Label>
                   <Input
-                    id="email"
+                    id="contact-email"
                     name="email"
                     type="email"
                     value={formData.email}
-                    onChange={(event) =>
-                      handleChange("email", event.target.value)
-                    }
-                    placeholder="you@email.com"
-                    maxLength={255}
+                    onChange={(e) => handleChange("email", e.target.value)}
+                    placeholder="you@company.com"
                     autoComplete="email"
+                    maxLength={255}
+                    disabled={submitting}
                     aria-invalid={Boolean(errors.email)}
-                    aria-describedby={
-                      errors.email ? "email-error" : undefined
-                    }
+                    aria-describedby={errors.email ? "contact-email-error" : undefined}
+                    className="bg-surface/70"
                   />
-
                   {errors.email && (
-                    <p
-                      id="email-error"
-                      className="text-xs text-destructive"
-                    >
+                    <p id="contact-email-error" className="text-xs text-destructive">
                       {errors.email}
                     </p>
                   )}
                 </div>
               </div>
 
-              {/* ============================================================
-                  MESSAGE
-              ============================================================ */}
+              <div className="mt-4 space-y-2">
+                <Label htmlFor="contact-subject">Subject</Label>
+                <Input
+                  id="contact-subject"
+                  name="subject"
+                  value={formData.subject}
+                  onChange={(e) => handleChange("subject", e.target.value)}
+                  placeholder="Frontend / Full Stack Developer Opportunity"
+                  maxLength={150}
+                  disabled={submitting}
+                  aria-invalid={Boolean(errors.subject)}
+                  aria-describedby={errors.subject ? "contact-subject-error" : undefined}
+                  className="bg-surface/70"
+                />
+                {errors.subject && (
+                  <p id="contact-subject-error" className="text-xs text-destructive">
+                    {errors.subject}
+                  </p>
+                )}
+              </div>
 
-              <div className="mt-5 space-y-2">
+              <div className="mt-4 space-y-2">
                 <div className="flex items-center justify-between">
-                  <Label htmlFor="message">
-                    Message
-                  </Label>
-
-                  <span className="text-[10px] text-muted-foreground">
-                    {formData.message.length}/1000
+                  <Label htmlFor="contact-message">Message</Label>
+                  <span className="font-mono text-[11px] text-muted-foreground">
+                    {formData.message.length}/2000
                   </span>
                 </div>
-
                 <Textarea
-                  id="message"
+                  id="contact-message"
                   name="message"
+                  rows={5}
                   value={formData.message}
-                  onChange={(event) =>
-                    handleChange("message", event.target.value)
-                  }
-                  placeholder="Tell me about the role, project, or opportunity..."
-                  rows={7}
-                  maxLength={1000}
+                  onChange={(e) => handleChange("message", e.target.value)}
+                  placeholder="Share details about the role, team, or project..."
+                  maxLength={2000}
+                  disabled={submitting}
                   aria-invalid={Boolean(errors.message)}
-                  aria-describedby={
-                    errors.message ? "message-error" : undefined
-                  }
+                  aria-describedby={errors.message ? "contact-message-error" : undefined}
+                  className="bg-surface/70"
                 />
-
                 {errors.message && (
-                  <p
-                    id="message-error"
-                    className="text-xs text-destructive"
-                  >
+                  <p id="contact-message-error" className="text-xs text-destructive">
                     {errors.message}
                   </p>
                 )}
               </div>
 
-              {/* ============================================================
-                  SUCCESS MESSAGE
-              ============================================================ */}
-
-              {isSubmitted && (
-                <div className="mt-5 flex items-start gap-2 rounded-xl border border-green-500/20 bg-green-500/5 p-3 text-xs text-muted-foreground">
-                  <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-green-500"
-                    aria-hidden="true"
-                  />
-
-                  <span>
-                    Your email client should open with the message
-                    prepared. You can review it and send it from there.
-                  </span>
+              {submitStatus && (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className={`mt-4 flex items-start gap-2.5 rounded-xl border p-3.5 text-sm ${
+                    submitStatus.type === "success"
+                      ? "border-emerald-500/30 bg-emerald-500/10 text-emerald-300"
+                      : "border-destructive/40 bg-destructive/10 text-destructive"
+                  }`}
+                >
+                  {submitStatus.type === "success" ? (
+                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  ) : (
+                    <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
+                  )}
+                  <div className="space-y-1">
+                    <p>{submitStatus.message}</p>
+                    {submitStatus.type === "error" && (
+                      <a
+                        href={`mailto:${profile.email}?subject=${encodeURIComponent(
+                          formData.subject || "Portfolio Inquiry",
+                        )}`}
+                        className="inline-block font-medium underline underline-offset-4"
+                      >
+                        Email {profile.email} directly
+                      </a>
+                    )}
+                  </div>
                 </div>
               )}
-
-              {/* ============================================================
-                  SUBMIT
-              ============================================================ */}
 
               <Button
                 type="submit"
                 size="lg"
-                className="mt-6 w-full border-0 bg-gradient-primary text-primary-foreground shadow-elegant transition-all hover:shadow-glow"
+                disabled={submitting}
+                className="mt-6 w-full gap-2"
               >
-                <Send
-                  className="mr-2 h-4 w-4"
-                  aria-hidden="true"
-                />
-
-                Send Message
+                {submitting ? (
+                  <>
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                    Sending Message...
+                  </>
+                ) : (
+                  <>
+                    <Send className="h-4 w-4" aria-hidden="true" />
+                    Send Message
+                  </>
+                )}
               </Button>
-
-              <p className="mt-3 text-center text-[10px] text-muted-foreground">
-                Your message will open in your default email application.
-              </p>
             </form>
           </motion.div>
         </div>
-
-        {/* ==================================================================
-            FOOTER CTA
-        ================================================================== */}
-
-        <motion.div
-          initial={{
-            opacity: 0,
-            y: shouldReduceMotion ? 0 : 20,
-          }}
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
-          viewport={{
-            once: true,
-          }}
-          transition={{
-            duration: 0.5,
-            delay: shouldReduceMotion ? 0 : 0.15,
-          }}
-          className="mt-8"
-        >
-          <div className="flex flex-col items-center justify-between gap-3 rounded-2xl border border-border/60 bg-card/40 p-5 text-center backdrop-blur-sm sm:flex-row sm:text-left sm:p-6">
-            <div>
-              <p className="text-sm font-semibold">
-                Looking for a Full Stack Developer?
-              </p>
-
-              <p className="mt-1 text-xs text-muted-foreground">
-                Let's discuss how I can contribute to your next project.
-              </p>
-            </div>
-
-            <a
-              href="mailto:mdgmfaizy@gmail.com"
-              className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-xs font-medium text-primary transition-colors hover:bg-primary/10"
-            >
-              <Mail
-                className="h-3.5 w-3.5"
-                aria-hidden="true"
-              />
-
-              Email Me
-            </a>
-          </div>
-        </motion.div>
       </div>
     </section>
   );

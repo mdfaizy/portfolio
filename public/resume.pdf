@@ -1,0 +1,176 @@
+%PDF-1.4
+1 0 obj << /Type /Catalog /Pages 2 0 R >> endobj
+2 0 obj << /Type /Pages /Kids [3 0 R] /Count 1 >> endobj
+3 0 obj << /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /Font << /F1 4 0 R /F2 5 0 R >> >> /Contents 6 0 R >> endobj
+4 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica >> endobj
+5 0 obj << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >> endobj
+6 0 obj << /Length 8134 >> stream
+0.05 0.09 0.17 rg
+BT /F2 17 Tf 1 0 0 1 205.84 801.89 Tm (MD GUL MOAJJAM FAIZY) Tj ET
+0.20 0.26 0.35 rg
+BT /F1 9 Tf 1 0 0 1 138.88 786.89 Tm (mdgmfaizy@gmail.com  |  linkedin.com/in/mdgmfaizy  |  github.com/mdfaizy) Tj ET
+0.10 0.15 0.25 rg
+BT /F2 9.5 Tf 1 0 0 1 92.44 774.89 Tm (Frontend & Full Stack Developer  |  React.js  |  Next.js  |  TypeScript  |  MERN) Tj ET
+0.25 0.30 0.40 rg
+BT /F1 9 Tf 1 0 0 1 176.37 762.89 Tm (+91 7254065338  |  Noida / Delhi NCR / Gurgaon / Remote) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 10 Tf 1 0 0 1 42.00 746.89 Tm (PROFESSIONAL SUMMARY) Tj ET
+0.15 0.2 0.3 RG 0.8 w 42 742.89 m 553.28 742.89 l S
+0.15 0.18 0.24 rg
+BT /F1 9.2 Tf 1 0 0 1 42.00 730.89 Tm (Full Stack Developer with 2+ years of experience building scalable web applications using the MERN Stack,) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.2 Tf 1 0 0 1 42.00 718.89 Tm (Next.js, TypeScript, SQL, and MongoDB. Experienced in developing REST APIs, authentication and authorization) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.2 Tf 1 0 0 1 42.00 706.89 Tm (systems, database-driven applications, real-time features, and responsive user interfaces with a focus on clean) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.2 Tf 1 0 0 1 42.00 694.89 Tm (architecture and production reliability.) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 10 Tf 1 0 0 1 42.00 674.89 Tm (TECHNICAL SKILLS) Tj ET
+0.15 0.2 0.3 RG 0.8 w 42 670.89 m 553.28 670.89 l S
+0.06 0.09 0.16 rg
+BT /F2 9.1 Tf 1 0 0 1 42.00 658.89 Tm (Frontend: ) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.1 Tf 1 0 0 1 91.14 658.89 Tm (React.js, Next.js, TypeScript, JavaScript \(ES6+\), Redux Toolkit, Tailwind CSS, SCSS, HTML5, CSS3) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 9.1 Tf 1 0 0 1 42.00 647.39 Tm (Backend & APIs: ) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.1 Tf 1 0 0 1 120.62 647.39 Tm (Node.js, Express.js, REST APIs, JWT Authentication, RBAC, Prisma ORM, TypeORM, Socket.io) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 9.1 Tf 1 0 0 1 42.00 635.89 Tm (Databases: ) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.1 Tf 1 0 0 1 96.05 635.89 Tm (MongoDB, MySQL, SQL, Query Optimization, Indexing, Aggregation) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 9.1 Tf 1 0 0 1 42.00 624.39 Tm (Cloud & DevOps: ) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.1 Tf 1 0 0 1 120.62 624.39 Tm (AWS S3, AWS EC2, Vercel, VPS Deployment, PM2, Apache, Nginx, Git, GitHub, Postman) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 10 Tf 1 0 0 1 42.00 604.89 Tm (PROFESSIONAL EXPERIENCE) Tj ET
+0.15 0.2 0.3 RG 0.8 w 42 600.89 m 553.28 600.89 l S
+0.06 0.09 0.16 rg
+BT /F2 9.8 Tf 1 0 0 1 42.00 588.89 Tm (Magarita Tech) Tj ET
+0.20 0.25 0.33 rg
+BT /F1 9.5 Tf 1 0 0 1 511.38 588.89 Tm (New Delhi) Tj ET
+0.20 0.25 0.33 rg
+BT /F2 9.2 Tf 1 0 0 1 42.00 576.89 Tm (Full Stack Developer) Tj ET
+0.20 0.25 0.33 rg
+BT /F1 9 Tf 1 0 0 1 473.90 576.89 Tm (Nov 2024 - Present) Tj ET
+0.15 0.18 0.24 rg
+BT /F2 9 Tf 1 0 0 1 48.00 564.89 Tm (-) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9 Tf 1 0 0 1 58.00 564.89 Tm (Developed and maintained production B2B SaaS and e-commerce applications using React.js, Next.js, Node.js,) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9 Tf 1 0 0 1 58.00 553.39 Tm (Express.js, and TypeScript.) Tj ET
+0.15 0.18 0.24 rg
+BT /F2 9 Tf 1 0 0 1 48.00 541.89 Tm (-) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9 Tf 1 0 0 1 58.00 541.89 Tm (Designed and integrated RESTful APIs with JWT authentication, role-based access control \(RBAC\), and validation.) Tj ET
+0.15 0.18 0.24 rg
+BT /F2 9 Tf 1 0 0 1 48.00 530.39 Tm (-) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9 Tf 1 0 0 1 58.00 530.39 Tm (Worked with Prisma ORM, MySQL, and MongoDB, optimizing queries, indexing, and API response performance.) Tj ET
+0.15 0.18 0.24 rg
+BT /F2 9 Tf 1 0 0 1 48.00 518.89 Tm (-) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9 Tf 1 0 0 1 58.00 518.89 Tm (Handled production deployments, debugging, and third-party payment and cloud storage integrations.) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 9.8 Tf 1 0 0 1 42.00 504.39 Tm (SS Infotech) Tj ET
+0.20 0.25 0.33 rg
+BT /F1 9.5 Tf 1 0 0 1 511.38 504.39 Tm (New Delhi) Tj ET
+0.20 0.25 0.33 rg
+BT /F2 9.2 Tf 1 0 0 1 42.00 492.39 Tm (Software Developer Intern) Tj ET
+0.20 0.25 0.33 rg
+BT /F1 9 Tf 1 0 0 1 469.49 492.39 Tm (Mar 2024 - Sep 2024) Tj ET
+0.15 0.18 0.24 rg
+BT /F2 9 Tf 1 0 0 1 48.00 480.39 Tm (-) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9 Tf 1 0 0 1 58.00 480.39 Tm (Developed responsive frontend interfaces and reusable components using React.js and modern CSS.) Tj ET
+0.15 0.18 0.24 rg
+BT /F2 9 Tf 1 0 0 1 48.00 468.89 Tm (-) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9 Tf 1 0 0 1 58.00 468.89 Tm (Integrated REST APIs and worked with MongoDB and MySQL for application features and maintenance.) Tj ET
+0.15 0.18 0.24 rg
+BT /F2 9 Tf 1 0 0 1 48.00 457.39 Tm (-) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9 Tf 1 0 0 1 58.00 457.39 Tm (Collaborated on debugging, code reviews, Git workflows, and production releases.) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 10 Tf 1 0 0 1 42.00 437.89 Tm (KEY PROJECTS) Tj ET
+0.15 0.2 0.3 RG 0.8 w 42 433.89 m 553.28 433.89 l S
+0.06 0.09 0.16 rg
+BT /F2 9.8 Tf 1 0 0 1 42.00 421.89 Tm (Magbee E-Commerce Platform \(magbee.in\)) Tj ET
+0.20 0.25 0.33 rg
+BT /F1 9.5 Tf 1 0 0 1 339.15 421.89 Tm (React.js, Node.js, Express.js, MongoDB, AWS S3) Tj ET
+0.20 0.25 0.33 rg
+BT /F2 9.2 Tf 1 0 0 1 42.00 409.89 Tm (Full Stack E-Commerce Application) Tj ET
+0.20 0.25 0.33 rg
+BT /F1 9 Tf 1 0 0 1 447.44 409.89 Tm (Razorpay | Redux Toolkit) Tj ET
+0.15 0.18 0.24 rg
+BT /F2 9 Tf 1 0 0 1 48.00 397.89 Tm (-) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9 Tf 1 0 0 1 58.00 397.89 Tm (Built product and category management, shopping cart, checkout flow, Razorpay payment integration, and order) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9 Tf 1 0 0 1 58.00 386.39 Tm (management.) Tj ET
+0.15 0.18 0.24 rg
+BT /F2 9 Tf 1 0 0 1 48.00 374.89 Tm (-) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9 Tf 1 0 0 1 58.00 374.89 Tm (Implemented admin dashboard workflows, AWS S3 product image uploads, and REST API integration.) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 9.8 Tf 1 0 0 1 42.00 360.39 Tm (School ERP SaaS Platform) Tj ET
+0.20 0.25 0.33 rg
+BT /F1 9.5 Tf 1 0 0 1 353.12 360.39 Tm (Next.js, TypeScript, Node.js, Prisma, MySQL) Tj ET
+0.20 0.25 0.33 rg
+BT /F2 9.2 Tf 1 0 0 1 42.00 348.39 Tm (Multi-Tenant SaaS Application) Tj ET
+0.20 0.25 0.33 rg
+BT /F1 9 Tf 1 0 0 1 443.03 348.39 Tm (JWT | Tailwind CSS | RBAC) Tj ET
+0.15 0.18 0.24 rg
+BT /F2 9 Tf 1 0 0 1 48.00 336.39 Tm (-) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9 Tf 1 0 0 1 58.00 336.39 Tm (Built multi-school architecture with RBAC for Admin, Teacher, Parent, Student, Accountant, and Transport roles.) Tj ET
+0.15 0.18 0.24 rg
+BT /F2 9 Tf 1 0 0 1 48.00 324.89 Tm (-) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9 Tf 1 0 0 1 58.00 324.89 Tm (Developed student/teacher management, attendance, automated fee generation, examinations, and subscription plan) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9 Tf 1 0 0 1 58.00 313.39 Tm (modules.) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 9.8 Tf 1 0 0 1 42.00 298.89 Tm (Mithla Lab \(mithlalab.com\)) Tj ET
+0.20 0.25 0.33 rg
+BT /F1 9.5 Tf 1 0 0 1 343.80 298.89 Tm (React.js, Node.js, Express.js, MySQL, MongoDB) Tj ET
+0.20 0.25 0.33 rg
+BT /F2 9.2 Tf 1 0 0 1 42.00 286.89 Tm (Laboratory Management Platform) Tj ET
+0.20 0.25 0.33 rg
+BT /F1 9 Tf 1 0 0 1 482.72 286.89 Tm (RBAC | REST APIs) Tj ET
+0.15 0.18 0.24 rg
+BT /F2 9 Tf 1 0 0 1 48.00 274.89 Tm (-) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9 Tf 1 0 0 1 58.00 274.89 Tm (Built patient management, barcode-based sample tracking, laboratory workflows, test/report management, and) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9 Tf 1 0 0 1 58.00 263.39 Tm (billing modules.) Tj ET
+0.15 0.18 0.24 rg
+BT /F2 9 Tf 1 0 0 1 48.00 251.89 Tm (-) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9 Tf 1 0 0 1 58.00 251.89 Tm (Implemented automated invoice generation, digital report delivery workflows, and multi-branch RBAC.) Tj ET
+0.06 0.09 0.16 rg
+BT /F2 10 Tf 1 0 0 1 42.00 232.39 Tm (EDUCATION) Tj ET
+0.15 0.2 0.3 RG 0.8 w 42 228.39 m 553.28 228.39 l S
+0.06 0.09 0.16 rg
+BT /F2 9.5 Tf 1 0 0 1 42.00 216.39 Tm (Bachelor of Technology in Information Technology) Tj ET
+0.20 0.25 0.33 rg
+BT /F1 9.2 Tf 1 0 0 1 503.69 216.39 Tm (2020 - 2024) Tj ET
+0.15 0.18 0.24 rg
+BT /F1 9.2 Tf 1 0 0 1 42.00 204.39 Tm (University of Kalyani, West Bengal) Tj ET
+0.20 0.25 0.33 rg
+BT /F1 9.2 Tf 1 0 0 1 485.66 204.39 Tm (CGPA: 7.70 / 10) Tj ET
+endstream endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000257 00000 n 
+0000000327 00000 n 
+0000000402 00000 n 
+trailer << /Size 7 /Root 1 0 R >>
+startxref
+8588
+%%EOF
